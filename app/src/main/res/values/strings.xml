@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Laser Escape</string>
+    <string name="maintenance_title">Our app is in maintenance mode</string>
+    <string name="maintenance_subtitle">We will be back soon</string>
+</resources>

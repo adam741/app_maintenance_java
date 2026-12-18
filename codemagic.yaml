@@ -1,0 +1,31 @@
+workflows:
+  android-workflow:
+    name: Android Workflow
+    environment:
+      java: 17
+      android_signing:
+        - Naser
+    scripts:
+      - name: Set Android SDK location
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/local.properties"
+      - name: Set up key.properties from Codemagic keystore
+        script: |
+          rm -f "$CM_BUILD_DIR/key.properties"
+          cat > "$CM_BUILD_DIR/key.properties" <<EOF2
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyPassword=$CM_KEY_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          storeFile=$CM_KEYSTORE_PATH
+          EOF2
+          echo "storePassword length: ${#CM_KEYSTORE_PASSWORD}"
+          echo "keyPassword length: ${#CM_KEY_PASSWORD}"
+          echo "keyAlias: $CM_KEY_ALIAS"
+          echo "storeFile: $CM_KEYSTORE_PATH"
+      - name: Build release AAB and APK
+        script: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon bundleRelease assembleRelease
+    artifacts:
+      - app/build/outputs/**/*.aab
+      - app/build/outputs/**/*.apk
