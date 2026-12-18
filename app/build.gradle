@@ -10,11 +10,11 @@ if (hasKeystore) {
 }
 
 android {
-    namespace = "cp.hasoub.com"
+    namespace = "cp.cper.com"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "cp.hasoub.com"
+        applicationId = "cp.cper.com"
         minSdk = 21
         targetSdk = 36
         versionCode = 25
